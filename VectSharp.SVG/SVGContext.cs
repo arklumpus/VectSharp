@@ -135,7 +135,7 @@ namespace VectSharp.SVG
         public Point StartPoint { get; set; }
         public Point CurrentPoint { get; set; }
 
-        public string Data { get; set; }
+        public StringBuilder Data { get; set; } = new StringBuilder();
         public int PointCount { get; set; } = 0;
     }
 
@@ -337,7 +337,7 @@ namespace VectSharp.SVG
         {
             if (currentFigure.PointCount > 0)
             {
-                currentFigure.Data += "Z ";
+                currentFigure.Data.Append("Z ");
                 currentPath.Figures.Add(currentFigure);
 
                 currentFigure = new SVGFigure();
@@ -352,9 +352,9 @@ namespace VectSharp.SVG
             }
 
             currentFigure.CurrentPoint = new Point(p3X, p3Y);
-            currentFigure.Data += "C " + p1X.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + p1Y.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", " +
+            currentFigure.Data.Append("C " + p1X.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + p1Y.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", " +
                 p2X.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + p2Y.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", " +
-                p3X.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + p3Y.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ";
+                p3X.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + p3Y.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ");
             currentFigure.PointCount += 3;
         }
 
@@ -784,7 +784,7 @@ namespace VectSharp.SVG
             }
 
             currentFigure.CurrentPoint = new Point(x, y);
-            currentFigure.Data += "L " + x.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + y.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ";
+            currentFigure.Data.Append("L " + x.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + y.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ");
             currentFigure.PointCount++;
         }
 
@@ -798,7 +798,7 @@ namespace VectSharp.SVG
             currentFigure = new SVGFigure();
             currentFigure.CurrentPoint = new Point(x, y);
             currentFigure.StartPoint = new Point(x, y);
-            currentFigure.Data += "M " + x.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + y.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ";
+            currentFigure.Data.Append("M " + x.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + y.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ");
             currentFigure.PointCount = 1;
         }
 
